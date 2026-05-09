@@ -1,0 +1,33 @@
+{
+  "name": "g2ray-codespace-runner",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [
+    443
+  ],
+  "portsAttributes": {
+    "443": {
+      "label": "g2ray-vless",
+      "protocol": "http",
+      "visibility": "public",
+      "onAutoForward": "silent"
+    }
+  },
+  "postStartCommand": "sudo -E /usr/local/share/g2ray/start-g2ray.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    }
+  }
+}
